@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tic Tac Toe - Interactive Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Background animation elements -->
+    <div class="background-animation">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+        <div class="floating-particle"></div>
+    </div>
+
+    <!-- Particle container -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- Main container -->
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1 class="title">
+                <span class="title-letter" style="--delay: 0.1s;">T</span>
+                <span class="title-letter" style="--delay: 0.2s;">i</span>
+                <span class="title-letter" style="--delay: 0.3s;">c</span>
+                <span class="title-letter" style="--delay: 0.4s;"> </span>
+                <span class="title-letter" style="--delay: 0.5s;">T</span>
+                <span class="title-letter" style="--delay: 0.6s;">a</span>
+                <span class="title-letter" style="--delay: 0.7s;">c</span>
+                <span class="title-letter" style="--delay: 0.8s;"> </span>
+                <span class="title-letter" style="--delay: 0.9s;">T</span>
+                <span class="title-letter" style="--delay: 1s;">o</span>
+                <span class="title-letter" style="--delay: 1.1s;">e</span>
+            </h1>
+            <p class="subtitle">Master the classic game with stunning visuals</p>
+        </div>
+
+        <!-- Game mode selector -->
+        <div class="game-mode-selector">
+            <div class="mode-label">Select Game Mode</div>
+            <div class="mode-buttons">
+                <button class="mode-btn active" data-mode="pvp">
+                    <span class="mode-icon">👥</span>
+                    <span>2 Players</span>
+                </button>
+                <button class="mode-btn" data-mode="ai">
+                    <span class="mode-icon">🤖</span>
+                    <span>vs AI</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Status display -->
+        <div class="status-container">
+            <div class="status" id="status">
+                <span class="status-icon">🎮</span>
+                <span class="status-text">Player X's turn</span>
+            </div>
+        </div>
+
+        <!-- Game board -->
+        <div class="board-wrapper">
+            <div class="board" id="board">
+                <div class="square" data-index="0">
+                    <div class="square-content"></div>
+                    <div class="square-overlay"></div>
+                </div>
+                <div class="square" data-index="1">
+                    <div class="square-content"></div>
+                    <div class="square-overlay"></div>
+                </div>
+                <div class="square" data-index="2">
+                    <div class="square-content"></div>
+                    <div class="square-overlay"></div>
+                </div>
+                <div class="square" data-index="3">
+                    <div class="square-content"></div>
+                    <div class="square-overlay"></div>
+                </div>
+                <div class="square" data-index="4">
+                    <div class="square-content"></div>
+                    <div class="square-overlay"></div>
+                </div>
+                <div class="square" data-index="5">
+                    <div class="square-content"></div>
+                    <div class="square-overlay"></div>
+                </div>
+                <div class="square" data-index="6">
+                    <div class="square-content"></div>
+                    <div class="square-overlay"></div>
+                </div>
+                <div class="square" data-index="7">
+                    <div class="square-content"></div>
+                    <div class="square-overlay"></div>
+                </div>
+                <div class="square" data-index="8">
+                    <div class="square-content"></div>
+                    <div class="square-overlay"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div class="controls">
+            <button class="btn btn-primary" id="newGameBtn">
+                <span class="btn-icon">🔄</span>
+                <span>New Game</span>
+            </button>
+            <button class="btn btn-secondary" id="resetStatsBtn">
+                <span class="btn-icon">🗑️</span>
+                <span>Reset Stats</span>
+            </button>
+        </div>
+
+        <!-- Statistics -->
+        <div class="statistics">
+            <div class="stat-card player-x">
+                <div class="stat-header">
+                    <span class="stat-symbol">X</span>
+                </div>
+                <div class="stat-body">
+                    <div class="stat-label">Player X Wins</div>
+                    <div class="stat-value" id="statsX">0</div>
+                </div>
+            </div>
+            <div class="stat-card draws">
+                <div class="stat-header">
+                    <span class="stat-symbol">🤝</span>
+                </div>
+                <div class="stat-body">
+                    <div class="stat-label">Draws</div>
+                    <div class="stat-value" id="statsDraw">0</div>
+                </div>
+            </div>
+            <div class="stat-card player-o">
+                <div class="stat-header">
+                    <span class="stat-symbol">O</span>
+                </div>
+                <div class="stat-body">
+                    <div class="stat-label">Player O / AI Wins</div>
+                    <div class="stat-value" id="statsO">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>Built with <span class="heart">❤️</span> for game lovers</p>
+        </div>
+    </div>
+
+    <!-- Winning animation modal -->
+    <div class="modal" id="winnerModal">
+        <div class="modal-content">
+            <div class="modal-icon" id="modalIcon">🎉</div>
+            <h2 class="modal-title" id="modalTitle">You Won!</h2>
+            <p class="modal-message" id="modalMessage">Player X wins the game!</p>
+            <button class="btn btn-primary" id="modalCloseBtn">Play Again</button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="script.js"></script>
+</body>
+</html>
